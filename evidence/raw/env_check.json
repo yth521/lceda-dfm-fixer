@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-31T11:40:23+08:00",
+  "version": "4.1.128.eafc08c8",
+  "doctor": {
+    "endpoint": "JLCEDAProbbb77127",
+    "connected": true,
+    "bridgeVersion": "4.1.128.eafc08c8",
+    "versionMatch": true,
+    "resultChannel": true
+  },
+  "checks": [
+    {
+      "name": "locate lceda-pro",
+      "ok": true,
+      "detail": "D:\\stm32\\lceda-pro\\lceda-pro.EXE"
+    },
+    {
+      "name": "cli responds",
+      "ok": true,
+      "detail": "version=4.1.128.eafc08c8"
+    },
+    {
+      "name": "server connected",
+      "ok": true,
+      "detail": "endpoint=JLCEDAProbbb77127"
+    },
+    {
+      "name": "version match",
+      "ok": true,
+      "detail": "bridgeVersion=4.1.128.eafc08c8 clientVersion=4.1.128.eafc08c8"
+    },
+    {
+      "name": "result channel",
+      "ok": true,
+      "detail": "resultChannel=True"
+    }
+  ]
+}
