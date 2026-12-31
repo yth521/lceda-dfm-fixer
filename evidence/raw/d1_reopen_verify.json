@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"pcbUuid":"66ca923537ac7ac5","lineWidthAfterReopen":3,"drc":{"state":"failed","totalCount":2},"nonZeroGroups":[{"name":"Physical Error","count":1},{"name":"Netlist Error","count":1}]},"logs":[],"durationMs":849}

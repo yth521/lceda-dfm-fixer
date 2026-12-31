@@ -24,8 +24,22 @@
 - 图元 modify 不生效 / 权限受阻 / 风险不可控。
 - B 方案同样可交作品（两版工程对比 + CI 门禁），且零写入风险。
 
+## 进度（2026-12-31 更新）
+
+| 天 | 状态 | 实测结果 |
+|---|---|---|
+| D0 | ✅ | 官方参考工程 `prompt-badge-4layer` 可开可跑 `checkDetailed`（0.7s，无异常）；**自带 1 条违规**：`Import Changes / Netlist Error`（PCB 与原理图网表不一致，非几何类）。结论：**不能直接当几何违规样本**；可作「干净基线 + 1 条需人工」样例。 |
+| D1 | ⏳ | 丝印文本 modify 未测；发现 `Silkscreen Analysis` 规则默认未配置，需先配规则才能触发。 |
+| D2 | ✅ 提前完成 | 副本上把 LROW0 一条 8mil 走线 `modify(lineWidth:3)` → DRC 新增 `copperThickness1oz / Track Error`（`obj1`=图元 ID）；`save()` 落盘；重开后仍 3mil、DRC 仍 2 条。 |
+| D3 | ⏳ | 过孔 modify 未测（规则已确认：外径≥0.5mm、孔径≥0.3mm）。 |
+| D4 | ⏳ | 待补：改后其它规则计数是否变化。 |
+| D5 | ⏳ | 最小闭环脚本待写。 |
+| D6 | ⏳ | 结论待出（01-07 前）。 |
+
+**新发现（影响方案）**：`PCB_Dfm` 仅私有化构建可用，公开版 `getDfmAvailability()` 返回 `{available:false, reason:"NOT_PRIVATE"}`；`Copper Analysis / Drill Hole Analysis / Silkscreen Analysis` 规则默认全为空数组（未配置）。→「DFM 修复」不可行，主线只能走**原生 DRC** 的可见规则（间距矩阵、线宽、过孔尺寸、孔到孔）。
+
 ## 结论
 
 - 状态：**进行中**
 - 结论：（待 D6 填写）
-- 依据：（待填：证据文件路径）
+- 依据：`evidence/raw/d0_ref_project_drc.json`、`d1_width_modify.json`、`d1_width_drc_after.json`、`d1_reopen_verify.json`

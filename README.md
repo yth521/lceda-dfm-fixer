@@ -43,7 +43,8 @@ python scripts/check_env.py
 
 - [x] 2026-12-31 环境验证：JLCEDA Pro 4.1.128（CLI 可用，`doctor` connected=true），见 [evidence/raw/env_check.json](evidence/raw/env_check.json)
 - [x] 2026-12-31 API 查证：原生 DRC 与 Line/Via/String 的 `modify` 接口存在（均为 beta，待实测），见 [docs/API_NOTES.md](docs/API_NOTES.md)
-- [ ] 2027-01-07 前 7 天 Spike：能否程序化改图元并原生复验 → Go / No-Go（见 [docs/SPIKE_PLAN.md](docs/SPIKE_PLAN.md)）
+- [x] 2026-12-31 D0：官方参考工程可开可跑 `checkDetailed`（基线自带 1 条网表不一致）；D2 提前验证：改 1 条走线线宽 → 原生 DRC 报 `Track Error` → 保存重开仍在
+- [ ] 2027-01-07 前 7 天 Spike 收尾（D1 丝印 / D3 过孔 / D4 对齐 / D5 最小闭环 / D6 结论）→ Go / No-Go（见 [docs/SPIKE_PLAN.md](docs/SPIKE_PLAN.md)）
 - [ ] 失败则转 B 方案「改版回归守护」（只读，零风险）
 
 ## 目录
