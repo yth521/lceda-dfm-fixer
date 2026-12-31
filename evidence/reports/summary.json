@@ -1,0 +1,74 @@
+[
+  {
+    "case": "case1_line_width",
+    "title": "线宽不足：把一条 8mil 走线改成 3mil（低于 1oz 铜 0.127mm 下限）",
+    "beforeTotal": 2,
+    "afterTotal": 1,
+    "cleared": {
+      "copperThickness1oz | Track Error": 1
+    },
+    "remaining": {
+      "Import Changes | Netlist Error": 1
+    },
+    "actions": [
+      "apply track 7edd7a: {'w': 3} -> {'w': 5}"
+    ],
+    "assertOk": true,
+    "errors": [],
+    "elapsedSec": 22.7,
+    "report": "out\\reports\\case1_line_width.json"
+  },
+  {
+    "case": "case2_via_size",
+    "title": "过孔孔径不足：把 M3V3 过孔孔径 12mil 改成 6mil（低于 0.3mm 下限）",
+    "beforeTotal": 2,
+    "afterTotal": 1,
+    "cleared": {
+      "viaSize | Via Size": 1
+    },
+    "remaining": {
+      "Import Changes | Netlist Error": 1
+    },
+    "actions": [
+      "apply via 02e8a4: {'hole': 6, 'dia': 20.6} -> {'hole': 12, 'dia': 20.6}"
+    ],
+    "assertOk": true,
+    "errors": [],
+    "elapsedSec": 22.9,
+    "report": "out\\reports\\case2_via_size.json"
+  },
+  {
+    "case": "case3_spacing_wide",
+    "title": "间距违规：把同一条走线加宽到 40mil，挤占邻线/过孔/铺铜",
+    "beforeTotal": 6,
+    "afterTotal": 1,
+    "cleared": {
+      "copperThickness1oz | Safe Spacing": 5
+    },
+    "remaining": {
+      "Import Changes | Netlist Error": 1
+    },
+    "actions": [
+      "loop  track 7edd7a: 40 -> 8.29 FIXED"
+    ],
+    "assertOk": true,
+    "errors": [],
+    "elapsedSec": 37.6,
+    "report": "out\\reports\\case3_spacing_wide.json"
+  },
+  {
+    "case": "case4_clean",
+    "title": "干净基线：官方参考工程原样，无可自动修的违规，工具应「零动作」",
+    "beforeTotal": 1,
+    "afterTotal": 1,
+    "cleared": {},
+    "remaining": {
+      "Import Changes | Netlist Error": 1
+    },
+    "actions": [],
+    "assertOk": true,
+    "errors": [],
+    "elapsedSec": 19.9,
+    "report": "out\\reports\\case4_clean.json"
+  }
+]

@@ -149,6 +149,56 @@ await eda.dmt_EditorControl.waitForDocumentReady(tabId);
 - [x] `eda` 命名空间调用名（`pcb_Drc` / `pcb_PrimitiveLine` / `dmt_EditorControl` / `dmt_Project`）实测可用
 - [x] `checkDetailed` 返回展平明细；`failedItems:0` 时不抛异常
 - [x] 线宽 modify → get 读回 → save 落盘 → 重开仍在
-- [ ] 过孔 modify（D3）；丝印文本 modify + 丝印规则如何配置（D1）
-- [ ] 改后其它规则计数是否变化（D4）
-- [ ] `obj1Type` 何时非空（走线为空串）
+- [x] 过孔 modify（D3）：孔径/外径均生效并落盘
+- [x] 丝印文本 modify 生效，但**原生 DRC 不检查丝印**（DFM 专属，公开版不可用）→ 丝印移出范围
+- [x] 改后其它规则计数不增加（除基线网表不一致）（D4）
+- [x] `obj1Type`：`Track Error` / `Via Size` 为空串（靠 `errorType` 判类型）；间距类才有 `Track` / `Via` / `Copper Region(Filled)` / `SMD Pad`
+- [x] 间隔类违规 `Safe Spacing` 可触发，且 `minDistance` / `clearance` 单位为 **10 mil**（0.40157 ⇒ 4.0157mil）
+- [x] 校验单位与浮点：阈值来自规则配置（mm），换算 mil 要向上取 0.1mil（0.127→5.0、0.2999994→11.9、0.499999→19.7）
+
+
+## 第二轮实测（2026-12-31 下午：D3 过孔 / 丝印 / 间距）
+
+样本：官方参考工程干净副本（`out/base/rev3-4layer`）；客户端仍为 4.1.128。
+
+### 过孔（D3）—— `viaSize / Via Size`
+
+- 基线 380 个过孔全部 `hole=12mil, dia=20.6mil`（正卡在 0.3 / 0.5mm 下限上方 → 注释：JLC 常规 0.3/0.6 工艺）。
+- 读取器（`PCB_PrimitiveVia` 返回对象上的 `getState_*`，文档未列但实测存在）：
+  `getState_PrimitiveType / PrimitiveId / Net / X / Y / HoleDiameter / Diameter / ViaType / DesignRuleBlindViaName / SolderMaskExpansion / PrimitiveLock`。**单位 mil**。
+- `modify(id, { holeDiameter: 6 })` → 读回 hole=6、dia=20.6；`checkDetailed` 新增 1 条：
+  `{"ruleName":"viaSize","errorType":"Via Size","layerIds":[12],"position":{"x":2146.06,"y":-1215.824},"obj1":"f089b4f6b702e8a4","obj1Type":""}`（`position` = 过孔中心，`obj1Type` 为空串）
+- 再 `modify(id, { holeDiameter: 12, diameter: 12 })` → 同样只报 1 条 `viaSize`（内/外径不足共用同一 `ruleName`，要靠读状态+阈值判断具体哪项不足）。
+- `pcb_Document.save()` 后 `pcb/PCB1.epcb2` 中该过孔为 `"holeDiameter":12,"viaDiameter":12`。
+- 修复目标值：孔径 `ceil_0.1(0.2999994mm)=11.9`、外径 `ceil_0.1(0.499999mm)=19.7`；实跑时把 hole 写 11.9 客户端读回 **12**（内部会取整），DRC 清零。
+
+### 丝印（D1，负结果）
+
+- `PCB_PrimitiveString` 读取器：`getState_PrimitiveType / PrimitiveId / Layer / X / Y / Text / FontFamily / FontSize / LineWidth / AlignMode / Rotation / Reverse / Expansion / Mirror / PrimitiveLock`（单位 mil）。
+- 基线 61 个文本：图层 `L3` 50 个、`L4` 11 个（顶层/底层丝印）。
+- 把 "0" 文本从 (350,-112) `modify` 到过孔中心 (2146.06,-1215.824) → 读回一致，`save()` 落盘（`epcb2` 中 `"layerId":3,"x":2146.06,...`）。**但 DRC 结果无任何丝印类违规**。
+- 原因：客户端 `drcWorker.js` 中丝印三项对应 `DFM_SILKSCREEN_2_PAD / DFM_SILKSCREEN_2_HOLE / DFM_SILKSCREEN_LINE_WIDTH`，属 DFM 错误族；且 `PCB_Drc.getCurrentRuleConfiguration().config.Silkscreen` 三个数组默认为 `[]`（未配置）。公开版 DFM `available:false`（`NOT_PRIVATE`）。
+- **结论：丝印与 DFM 类违规在公开版没有「原生可复验」通道，不做；第三类规则改为间距。**
+
+### 间距（D3b）—— `Safe Spacing`
+
+两种注入方式对比：
+
+| 注入 | 结果 | 副作用 |
+|---|---|---|
+| 把一条短走线平移到邻线旁 2mil | 得到 `Safe Spacing`（obj1/obj2 都是 Track，`minDistance`=0.2、`clearance`=0.40157） | 同时产生多条 `Common / No Connection`（原焊盘失联）→ 不宜做夹具 |
+| 把同一条走线加宽到 40mil | 得到 5 条 `Safe Spacing`：Track–Track ×3、Track–Via ×1、Track–Copper Region(Filled) ×1 | **无副作用**（不改连通性）→ 选它做夹具 |
+
+- `errorType` = `Safe Spacing`，`ruleName` = `copperThickness1oz`；`obj1Type/obj2Type` 此时非空：`Track` / `Via` / `Copper Region(Filled)` / `SMD Pad`。
+- 字段单位：`clearance 0.40157` ⇒ 4.0157mil（=0.102mm，间距矩阵 Track–Track）；铺铜间距 `1` ⇒ 10mil；过孔 `0.59843` ⇒ 5.9843mil。
+- 缺口模型：缩窄走线只能把间隙按「非平行几何」放大一部分，**线性模型不成立**（40→19.5mil 只让 3 条 Track–Track 违规的 `minDistance` 从 0 升到 0.1998）。所以不做公式反解，改为**二分 + 每步原生 DRC**：
+  - 先探底：收到最小线宽 5mil 必须能过（侦察是否「不是过宽问题」）；
+  - 再在 `[5, 当前宽]` 二分（精度 0.5mil，最多 10 轮，实测 8 轮内收敛），保留「仍能通过」的最大宽度；
+  - 40mil → 8.29mil；每步耗时 ≈ 0.7–1.3s（整轮约 6s）。
+
+### 编排踩过的坑（写进 bridge/pipeline）
+
+1. **`open --path` 必须传绝对路径**：传相对路径时 CLI 照样返回 `sessionId`，但客户端按自己的 cwd 解析，项目树永远不就绪（`getCurrentProjectInfo()` 拿不到 `data[0].pcb.uuid`，轮询 20s 后报「工程树未就绪」）。
+2. **每个会话的第一个载荷要负责「把 PCB 文档打开到就绪」**：`analyze.js` 里 `waitForReady()` → 轮询 `getCurrentProjectInfo().data[0].pcb.uuid` → `openDocument` → `waitForDocumentReady`。没开 PCB 文档直接调 `PCB_Drc.checkDetailed` 会报 `扩展 API 不可用：指定的主题消息在对应的画布内没有相关订阅`。
+3. `invoke` 的 `ok:true` 只代表代码跑了，不代表业务成立；载荷里出错要 `throw`，桥接层把 `ok:false` 变异常。
+4. `--args` 是 JSON 对象，载荷里读 `__CLI__.args`；载荷文件用 `--code-file` 传（命令行长度上限约 32KB）。

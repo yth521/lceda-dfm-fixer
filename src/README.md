@@ -1,22 +1,39 @@
-# src/ 规划（Spike 通过后落代码）
+# src/lceda_fixer —— 原型 v0.1 模块图
 
-语言：Python 3.10+（本机 3.13）。CLI 调用统一走 `lceda-pro`（JSON 输出）。
+语言：Python 3.10+（本机 3.13）。对外只通过 `lceda-pro` CLI（JSON 信封）与客户端内的 JS 载荷交互。
 
-| 模块 | 职责 |
-|---|---|
-| `cli_bridge.py` | 调 `lceda-pro`：`open` / `session close` / `doc api`；统一 JSON 解析与错误处理 |
-| `sandbox.py` | 隔离副本：复制工程目录、SHA-256 前后校验、失败回滚 |
-| `rules.py` | 规则表：`ruleName → 可修/需人工`、阈值来源、修复策略 |
-| `parser.py` | 违规归一化为 `Violation` 数据类；计数守恒（fixed + unresolved + skipped） |
-| `repairers/line_width.py` | 线宽不足 → `PCB_PrimitiveLine.modify(lineWidth=...)` |
-| `repairers/via.py` | 过孔孔径 → `PCB_PrimitiveVia.modify(holeDiameter=..., diameter=...)` |
-| `repairers/silk.py` | 丝印文本压焊盘/出框 → `PCB_PrimitiveString.modify(x=..., y=...)` |
-| `verify.py` | 复验：重跑原生 DRC，断言目标规则归零且其它规则不增 |
-| `report.py` | 离线单文件 HTML 报告（before/after 对照 + 逐条证据） |
-| `cli.py` | 入口：`scan` / `fix` / `verify` |
+```
+src/lceda_fixer/
+├─ bridge.py     # 唯一碰 subprocess 的地方：doctor / ensure_service / open_project / invoke_payload / close_session
+├─ rules.py      # 纯函数规则引擎：plan(violations, states, limits) → {ops, loops, skipped}；可离线单测
+├─ pipeline.py   # 编排：拷贝副本 → analyze → plan → apply → 复验 → 报告；inject_case 生成夹具；tree_sha256 存证
+├─ report.py     # 离线单文件中文 HTML 报告（before/after 表、动作与轨迹、剩余违规、阈值来源、原件保护）
+├─ cli.py        # 入口：python -m lceda_fixer doctor|run|inject|report
+└─ payloads/     # 在客户端内执行的 JS（__CLI__.args 传参；出错必须 throw，否则 ok:true 会骗人）
+   ├─ analyze.js # 等工程树就绪 → 开 PCB → checkDetailed → 读规则阈值 + 被判违规图元的状态
+   └─ apply.js   # 按 ops 写图元；按 loops 做「探底 + 二分 + 每步原生 DRC」；save；终检
+```
 
-约定：
+## 数据流
 
-- 任何修改只发生在副本目录，原工程只读。
-- 修复器只做确定性修改；不确定的一律进 `unresolved[]` 并写原因。
-- 原始 CLI 返回一律原样落 `evidence/raw/`，加工结果另存 `evidence/`。
+```
+analyze.js 返回  { limits, violations[], states{tracks,vias} }
+        │
+        ▼
+rules.plan(...)  纯函数：R1 线宽 / R2 过孔 / R3 间距收窄 → { ops[], loops[], skipped[], targets }
+        │
+        ▼
+apply.js(args={ops,loops,save,verify})
+        │   ops   : modify + 读回（before/after 都是客户端读回值，不是我们以为写进去的值）
+        │   loops : 先收到最小线宽探底 → 二分 → 每步 checkDetailed → 不过则回滚原线宽（MANUAL）
+        ▼
+after = verify（终检 checkDetailed 全量结果）→ report.json / report.html
+```
+
+## 约定
+
+- **只在副本上动手**：`pipeline._prepare_copy` 先 `copytree` 到 `out/work/<工程目录名>_work`，再 `open` 副本；原目录前后各算一次 `tree_sha256`，进报告 `source.originalUntouched`。
+- **规则不碰 I/O**：`rules.py` 只吃字典、吐字典，所以 16 条单测不需要客户端。
+- **阈值不写死**：最小线宽 / 孔径 / 外径来自 `PCB_Drc.getCurrentRuleConfiguration()`，换规则配置（1oz/2oz、单层/多层）自动跟着变。
+- **失败要显式**：修不动的进 `plan.skipped` 并写原因；载荷内部异常 `throw`，`bridge` 把 `ok:false` 变 `LcedaError`。
+- **原始输出留证**：`evidence/raw/` 存手工探针的原始 JSON；`evidence/reports/` 存案例报告（JSON + HTML）。

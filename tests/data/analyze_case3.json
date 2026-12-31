@@ -1,0 +1,167 @@
+{
+  "pcbUuid": "66ca923537ac7ac5",
+  "limits": {
+    "ruleConfigName": "JLCPCB Capability(Two Layers Board)",
+    "minTrackWidthMm": 0.127,
+    "viaHoleMinMm": 0.29999939999999997,
+    "viaOuterMinMm": 0.49999899999999997,
+    "trackRuleKey": "copperThickness1oz",
+    "minTrackWidthMil": 5,
+    "viaHoleMinMil": 11.811,
+    "viaOuterMinMil": 19.685
+  },
+  "drc": {
+    "state": "failed",
+    "totalCount": 6,
+    "failedItems": 0
+  },
+  "violations": [
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 266.1425,
+        "y": -1137.084
+      },
+      "obj1": "3fff0820fc7edd7a",
+      "obj1Type": "Track",
+      "obj2": "3ebbd6b938a6d555",
+      "obj2Type": "Track",
+      "minDistance": 0,
+      "clearance": 0.40157,
+      "explanation": "copperThickness1oz"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 266.1425,
+        "y": -1137.084
+      },
+      "obj1": "fcf9d92d94bf7156",
+      "obj1Type": "Track",
+      "obj2": "3fff0820fc7edd7a",
+      "obj2Type": "Track",
+      "minDistance": 0,
+      "clearance": 0.40157,
+      "explanation": "copperThickness1oz"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 266.1425,
+        "y": -361.495
+      },
+      "obj1": "f160a9de1df82cef",
+      "obj1Type": "Track",
+      "obj2": "3fff0820fc7edd7a",
+      "obj2Type": "Track",
+      "minDistance": 0,
+      "clearance": 0.40157,
+      "explanation": "copperThickness1oz"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 249.21850000000003,
+        "y": -276.84950000000003
+      },
+      "obj1": "5139f96c42e48391",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "3fff0820fc7edd7a",
+      "obj2Type": "Track",
+      "minDistance": 0,
+      "clearance": 1,
+      "explanation": "copperThickness1oz"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 270.9297311403603,
+        "y": -1152.97370519006
+      },
+      "obj1": "3fff0820fc7edd7a",
+      "obj1Type": "Track",
+      "obj2": "a798d5cd62f0de27",
+      "obj2Type": "Via",
+      "minDistance": 0.5671754122676154,
+      "clearance": 0.59843,
+      "explanation": "copperThickness1oz"
+    },
+    {
+      "ruleName": "Import Changes",
+      "errorType": "Netlist Error",
+      "layerIds": [],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "obj1": "",
+      "obj1Type": "Schematic Netlist",
+      "obj2Type": "PCB Netlist",
+      "explanation": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference."
+    }
+  ],
+  "states": {
+    "tracks": {
+      "3fff0820fc7edd7a": {
+        "id": "3fff0820fc7edd7a",
+        "w": 40,
+        "net": "LROW0",
+        "layer": 1,
+        "locked": false
+      },
+      "3ebbd6b938a6d555": {
+        "id": "3ebbd6b938a6d555",
+        "w": 8,
+        "net": "LROW1",
+        "layer": 1,
+        "locked": false
+      },
+      "fcf9d92d94bf7156": {
+        "id": "fcf9d92d94bf7156",
+        "w": 8,
+        "net": "LROW1",
+        "layer": 1,
+        "locked": false
+      },
+      "f160a9de1df82cef": {
+        "id": "f160a9de1df82cef",
+        "w": 8,
+        "net": "LROW1",
+        "layer": 1,
+        "locked": false
+      }
+    },
+    "vias": {
+      "a798d5cd62f0de27": {
+        "id": "a798d5cd62f0de27",
+        "hole": 12,
+        "dia": 20.6,
+        "net": "LROW1",
+        "viaType": 0,
+        "x": 293.7015,
+        "y": -1156.769,
+        "locked": false
+      }
+    }
+  }
+}

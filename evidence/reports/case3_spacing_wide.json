@@ -1,0 +1,356 @@
+{
+  "case": "case3_spacing_wide",
+  "generatedAt": "2026-12-31 13:19:47",
+  "elapsedSec": 37.6,
+  "source": {
+    "project": "C:\\eda-contest\\lceda-dfm-fixer\\out\\fixtures\\case3_spacing_wide\\rev3-4layer\\prompt-badge-4layer.eprj3",
+    "workProject": "C:\\eda-contest\\lceda-dfm-fixer\\out\\work\\rev3-4layer_work\\prompt-badge-4layer.eprj3",
+    "originalTreeSha256Before": "fe66063beb7e4f6531d5c19329b62d7f2d980071ed286e931d51c7863f82ca4f",
+    "originalTreeSha256After": "fe66063beb7e4f6531d5c19329b62d7f2d980071ed286e931d51c7863f82ca4f",
+    "originalUntouched": true
+  },
+  "limits": {
+    "ruleConfigName": "JLCPCB Capability(Two Layers Board)",
+    "minTrackWidthMm": 0.127,
+    "viaHoleMinMm": 0.29999939999999997,
+    "viaOuterMinMm": 0.49999899999999997,
+    "trackRuleKey": "copperThickness1oz",
+    "minTrackWidthMil": 5,
+    "viaHoleMinMil": 11.811,
+    "viaOuterMinMil": 19.685
+  },
+  "before": {
+    "state": "failed",
+    "totalCount": 6,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 266.1425,
+          "y": -1137.084
+        },
+        "obj1": "3fff0820fc7edd7a",
+        "obj1Type": "Track",
+        "obj2": "3ebbd6b938a6d555",
+        "obj2Type": "Track",
+        "minDistance": 0,
+        "clearance": 0.40157,
+        "explanation": "copperThickness1oz"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 266.1425,
+          "y": -1137.084
+        },
+        "obj1": "fcf9d92d94bf7156",
+        "obj1Type": "Track",
+        "obj2": "3fff0820fc7edd7a",
+        "obj2Type": "Track",
+        "minDistance": 0,
+        "clearance": 0.40157,
+        "explanation": "copperThickness1oz"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 266.1425,
+          "y": -361.495
+        },
+        "obj1": "f160a9de1df82cef",
+        "obj1Type": "Track",
+        "obj2": "3fff0820fc7edd7a",
+        "obj2Type": "Track",
+        "minDistance": 0,
+        "clearance": 0.40157,
+        "explanation": "copperThickness1oz"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 249.21850000000003,
+          "y": -276.84950000000003
+        },
+        "obj1": "5139f96c42e48391",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "3fff0820fc7edd7a",
+        "obj2Type": "Track",
+        "minDistance": 0,
+        "clearance": 1,
+        "explanation": "copperThickness1oz"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 270.9297311403603,
+          "y": -1152.97370519006
+        },
+        "obj1": "3fff0820fc7edd7a",
+        "obj1Type": "Track",
+        "obj2": "a798d5cd62f0de27",
+        "obj2Type": "Via",
+        "minDistance": 0.5671754122676154,
+        "clearance": 0.59843,
+        "explanation": "copperThickness1oz"
+      },
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "layerIds": [],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "obj1": "",
+        "obj1Type": "Schematic Netlist",
+        "obj2Type": "PCB Netlist",
+        "explanation": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference."
+      }
+    ]
+  },
+  "plan": {
+    "ops": [],
+    "loops": [
+      {
+        "rule": "R3_SPACING_NARROW",
+        "id": "3fff0820fc7edd7a",
+        "minW": 5.0,
+        "tol": 0.5,
+        "reason": "在 5 条间距违规中肇事；当前线宽 40mil，二分收窄至仍能通过原生 DRC 的最大线宽"
+      }
+    ],
+    "skipped": [
+      {
+        "rule": "R3_SPACING_NARROW",
+        "id": "3ebbd6b938a6d555",
+        "reason": "仅出现在 1 条间距违规里，不认定为过宽肇事，交人工",
+        "spacingHits": 1
+      },
+      {
+        "rule": "R3_SPACING_NARROW",
+        "id": "fcf9d92d94bf7156",
+        "reason": "仅出现在 1 条间距违规里，不认定为过宽肇事，交人工",
+        "spacingHits": 1
+      },
+      {
+        "rule": "R3_SPACING_NARROW",
+        "id": "f160a9de1df82cef",
+        "reason": "仅出现在 1 条间距违规里，不认定为过宽肇事，交人工",
+        "spacingHits": 1
+      }
+    ],
+    "targets": {
+      "min_track_width_mil": 5.0,
+      "via_min_hole_mil": 11.9,
+      "via_min_outer_mil": 19.7
+    }
+  },
+  "apply": {
+    "applied": [],
+    "loops": [
+      {
+        "id": "3fff0820fc7edd7a",
+        "rule": "R3_SPACING_NARROW",
+        "startW": 40,
+        "finalW": 8.29,
+        "verdict": "FIXED",
+        "trace": [
+          {
+            "step": "min",
+            "w": 5,
+            "mine": 0,
+            "total": 1
+          },
+          {
+            "step": "mid",
+            "w": 22.5,
+            "mine": 4,
+            "total": 5
+          },
+          {
+            "step": "mid",
+            "w": 13.75,
+            "mine": 1,
+            "total": 2
+          },
+          {
+            "step": "mid",
+            "w": 9.38,
+            "mine": 1,
+            "total": 2
+          },
+          {
+            "step": "mid",
+            "w": 7.19,
+            "mine": 0,
+            "total": 1
+          },
+          {
+            "step": "mid",
+            "w": 8.29,
+            "mine": 0,
+            "total": 1
+          },
+          {
+            "step": "mid",
+            "w": 8.84,
+            "mine": 1,
+            "total": 2
+          },
+          {
+            "step": "mid",
+            "w": 8.57,
+            "mine": 1,
+            "total": 2
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "saved": true,
+    "verify": {
+      "state": "failed",
+      "totalCount": 1,
+      "failedItems": 0,
+      "groups": [
+        {
+          "name": "Clearance Error",
+          "count": 0
+        },
+        {
+          "name": "Clearance Error in the same footprint",
+          "count": 0
+        },
+        {
+          "name": "Physical Error",
+          "count": 0
+        },
+        {
+          "name": "Differential Pair Error",
+          "count": 0
+        },
+        {
+          "name": "Connection Error",
+          "count": 0
+        },
+        {
+          "name": "Netlist Error",
+          "count": 1
+        },
+        {
+          "name": "Panel Interference",
+          "count": 0
+        },
+        {
+          "name": "Creepage Error",
+          "count": 0
+        }
+      ],
+      "violations": [
+        {
+          "ruleName": "Import Changes",
+          "errorType": "Netlist Error",
+          "layerIds": [],
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "obj1": "",
+          "obj1Type": "Schematic Netlist",
+          "obj2Type": "PCB Netlist"
+        }
+      ]
+    }
+  },
+  "after": {
+    "state": "failed",
+    "totalCount": 1,
+    "failedItems": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 1
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "layerIds": [],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "obj1": "",
+        "obj1Type": "Schematic Netlist",
+        "obj2Type": "PCB Netlist"
+      }
+    ]
+  },
+  "summary": {
+    "beforeTotal": 6,
+    "afterTotal": 1,
+    "before": {
+      "copperThickness1oz | Safe Spacing": 5,
+      "Import Changes | Netlist Error": 1
+    },
+    "after": {
+      "Import Changes | Netlist Error": 1
+    },
+    "cleared": {
+      "copperThickness1oz | Safe Spacing": 5
+    },
+    "remaining": {
+      "Import Changes | Netlist Error": 1
+    }
+  }
+}

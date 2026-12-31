@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"trace":[{"step":"start","w":19.5},{"step":"probe-min","w":5,"mine":0,"total":1},{"step":"bisect","w":12.25,"mine":1,"total":2},{"step":"bisect","w":8.63,"mine":1,"total":2},{"step":"bisect","w":6.82,"mine":0,"total":1},{"step":"bisect","w":7.73,"mine":0,"total":1},{"step":"bisect","w":8.18,"mine":0,"total":1},{"step":"final","w":8.18,"mine":0,"total":1}],"finalWidth":8.18,"verdict":"FIXED"},"logs":[],"durationMs":5895}

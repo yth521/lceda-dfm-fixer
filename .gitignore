@@ -8,3 +8,7 @@ Thumbs.db
 *.log
 tmp/
 .pytest_cache/
+
+# 生成物：夹具工程（12MB/份）、基线工程、工作副本、运行报告
+out/*
+!out/.gitkeep

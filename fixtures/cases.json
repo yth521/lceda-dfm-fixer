@@ -1,0 +1,45 @@
+{
+  "_comment": "测试案例定义：base 是官方参考工程，cases 里每个案例的 ops 会被 inject 到 base 的干净副本上，生成带已知缺陷的夹具。expectCleared 是对跑完闭环后「按 ruleName | errorType 归类应被清零的条数」的硬断言。",
+  "base": {
+    "repo": "https://github.com/easyeda/using-easyeda-cli-to-design-pcb-with-ai",
+    "zip": "https://codeload.github.com/easyeda/using-easyeda-cli-to-design-pcb-with-ai/zip/refs/heads/main",
+    "subdir": "board/rev3-4layer",
+    "project": "prompt-badge-4layer.eprj3"
+  },
+  "cases": [
+    {
+      "id": "case1_line_width",
+      "title": "线宽不足：把一条 8mil 走线改成 3mil（低于 1oz 铜 0.127mm 下限）",
+      "ops": [
+        {"kind": "track", "id": "3fff0820fc7edd7a", "changes": {"lineWidth": 3}}
+      ],
+      "expectCleared": {"copperThickness1oz | Track Error": 1},
+      "expectRemaining": {"Import Changes | Netlist Error": 1}
+    },
+    {
+      "id": "case2_via_size",
+      "title": "过孔孔径不足：把 M3V3 过孔孔径 12mil 改成 6mil（低于 0.3mm 下限）",
+      "ops": [
+        {"kind": "via", "id": "f089b4f6b702e8a4", "changes": {"holeDiameter": 6}}
+      ],
+      "expectCleared": {"viaSize | Via Size": 1},
+      "expectRemaining": {"Import Changes | Netlist Error": 1}
+    },
+    {
+      "id": "case3_spacing_wide",
+      "title": "间距违规：把同一条走线加宽到 40mil，挤占邻线/过孔/铺铜",
+      "ops": [
+        {"kind": "track", "id": "3fff0820fc7edd7a", "changes": {"lineWidth": 40}}
+      ],
+      "expectCleared": {"copperThickness1oz | Safe Spacing": 5},
+      "expectRemaining": {"Import Changes | Netlist Error": 1}
+    },
+    {
+      "id": "case4_clean",
+      "title": "干净基线：官方参考工程原样，无可自动修的违规，工具应「零动作」",
+      "ops": [],
+      "expectCleared": {},
+      "expectRemaining": {"Import Changes | Netlist Error": 1}
+    }
+  ]
+}

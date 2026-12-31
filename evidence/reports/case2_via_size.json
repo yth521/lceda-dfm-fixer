@@ -1,0 +1,221 @@
+{
+  "case": "case2_via_size",
+  "generatedAt": "2026-12-31 13:19:09",
+  "elapsedSec": 22.9,
+  "source": {
+    "project": "C:\\eda-contest\\lceda-dfm-fixer\\out\\fixtures\\case2_via_size\\rev3-4layer\\prompt-badge-4layer.eprj3",
+    "workProject": "C:\\eda-contest\\lceda-dfm-fixer\\out\\work\\rev3-4layer_work\\prompt-badge-4layer.eprj3",
+    "originalTreeSha256Before": "b743385b09c73d2130b9c5cfbcab202e4db956bbaf7f19b4d5b1b0665889f60e",
+    "originalTreeSha256After": "b743385b09c73d2130b9c5cfbcab202e4db956bbaf7f19b4d5b1b0665889f60e",
+    "originalUntouched": true
+  },
+  "limits": {
+    "ruleConfigName": "JLCPCB Capability(Two Layers Board)",
+    "minTrackWidthMm": 0.127,
+    "viaHoleMinMm": 0.29999939999999997,
+    "viaOuterMinMm": 0.49999899999999997,
+    "trackRuleKey": "copperThickness1oz",
+    "minTrackWidthMil": 5,
+    "viaHoleMinMil": 11.811,
+    "viaOuterMinMil": 19.685
+  },
+  "before": {
+    "state": "failed",
+    "totalCount": 2,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "viaSize",
+        "errorType": "Via Size",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 2146.06,
+          "y": -1215.824
+        },
+        "obj1": "f089b4f6b702e8a4",
+        "obj1Type": "",
+        "explanation": "viaSize"
+      },
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "layerIds": [],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "obj1": "",
+        "obj1Type": "Schematic Netlist",
+        "obj2Type": "PCB Netlist",
+        "explanation": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference."
+      }
+    ]
+  },
+  "plan": {
+    "ops": [
+      {
+        "rule": "R2_VIA_SIZE",
+        "id": "f089b4f6b702e8a4",
+        "kind": "via",
+        "changes": {
+          "holeDiameter": 11.9
+        },
+        "reason": "viaSize：孔径 6mil（下限 11.9）/ 外径 20.6mil（下限 19.7）"
+      }
+    ],
+    "loops": [],
+    "skipped": [],
+    "targets": {
+      "min_track_width_mil": 5.0,
+      "via_min_hole_mil": 11.9,
+      "via_min_outer_mil": 19.7
+    }
+  },
+  "apply": {
+    "applied": [
+      {
+        "id": "f089b4f6b702e8a4",
+        "kind": "via",
+        "rule": "R2_VIA_SIZE",
+        "ok": true,
+        "before": {
+          "hole": 6,
+          "dia": 20.6
+        },
+        "after": {
+          "hole": 12,
+          "dia": 20.6
+        },
+        "err": null
+      }
+    ],
+    "loops": [],
+    "errors": [],
+    "saved": true,
+    "verify": {
+      "state": "failed",
+      "totalCount": 1,
+      "failedItems": 0,
+      "groups": [
+        {
+          "name": "Clearance Error",
+          "count": 0
+        },
+        {
+          "name": "Clearance Error in the same footprint",
+          "count": 0
+        },
+        {
+          "name": "Physical Error",
+          "count": 0
+        },
+        {
+          "name": "Differential Pair Error",
+          "count": 0
+        },
+        {
+          "name": "Connection Error",
+          "count": 0
+        },
+        {
+          "name": "Netlist Error",
+          "count": 1
+        },
+        {
+          "name": "Panel Interference",
+          "count": 0
+        },
+        {
+          "name": "Creepage Error",
+          "count": 0
+        }
+      ],
+      "violations": [
+        {
+          "ruleName": "Import Changes",
+          "errorType": "Netlist Error",
+          "layerIds": [],
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "obj1": "",
+          "obj1Type": "Schematic Netlist",
+          "obj2Type": "PCB Netlist"
+        }
+      ]
+    }
+  },
+  "after": {
+    "state": "failed",
+    "totalCount": 1,
+    "failedItems": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 1
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "layerIds": [],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "obj1": "",
+        "obj1Type": "Schematic Netlist",
+        "obj2Type": "PCB Netlist"
+      }
+    ]
+  },
+  "summary": {
+    "beforeTotal": 2,
+    "afterTotal": 1,
+    "before": {
+      "viaSize | Via Size": 1,
+      "Import Changes | Netlist Error": 1
+    },
+    "after": {
+      "Import Changes | Netlist Error": 1
+    },
+    "cleared": {
+      "viaSize | Via Size": 1
+    },
+    "remaining": {
+      "Import Changes | Netlist Error": 1
+    }
+  }
+}

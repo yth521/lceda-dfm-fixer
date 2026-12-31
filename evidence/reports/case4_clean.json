@@ -1,0 +1,87 @@
+{
+  "case": "case4_clean",
+  "generatedAt": "2026-12-31 13:20:07",
+  "elapsedSec": 19.9,
+  "source": {
+    "project": "C:\\eda-contest\\lceda-dfm-fixer\\out\\base\\rev3-4layer\\prompt-badge-4layer.eprj3",
+    "workProject": "C:\\eda-contest\\lceda-dfm-fixer\\out\\work\\rev3-4layer_work\\prompt-badge-4layer.eprj3",
+    "originalTreeSha256Before": "5ae8d3b8004038f47a8ea1274ed8175508d367a843e5a89b99bbaf30ff9bbcd6",
+    "originalTreeSha256After": "5ae8d3b8004038f47a8ea1274ed8175508d367a843e5a89b99bbaf30ff9bbcd6",
+    "originalUntouched": true
+  },
+  "limits": {
+    "ruleConfigName": "JLCPCB Capability(Two Layers Board)",
+    "minTrackWidthMm": 0.127,
+    "viaHoleMinMm": 0.29999939999999997,
+    "viaOuterMinMm": 0.49999899999999997,
+    "trackRuleKey": "copperThickness1oz",
+    "minTrackWidthMil": 5,
+    "viaHoleMinMil": 11.811,
+    "viaOuterMinMil": 19.685
+  },
+  "before": {
+    "state": "failed",
+    "totalCount": 1,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "layerIds": [],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "obj1": "",
+        "obj1Type": "Schematic Netlist",
+        "obj2Type": "PCB Netlist",
+        "explanation": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference."
+      }
+    ]
+  },
+  "plan": {
+    "ops": [],
+    "loops": [],
+    "skipped": [],
+    "targets": {
+      "min_track_width_mil": 5.0,
+      "via_min_hole_mil": 11.9,
+      "via_min_outer_mil": 19.7
+    }
+  },
+  "apply": null,
+  "after": {
+    "state": "failed",
+    "totalCount": 1,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "layerIds": [],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "obj1": "",
+        "obj1Type": "Schematic Netlist",
+        "obj2Type": "PCB Netlist",
+        "explanation": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference."
+      }
+    ]
+  },
+  "summary": {
+    "beforeTotal": 1,
+    "afterTotal": 1,
+    "before": {
+      "Import Changes | Netlist Error": 1
+    },
+    "after": {
+      "Import Changes | Netlist Error": 1
+    },
+    "cleared": {},
+    "remaining": {
+      "Import Changes | Netlist Error": 1
+    }
+  }
+}

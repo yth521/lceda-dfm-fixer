@@ -1,0 +1,219 @@
+{
+  "case": "case1_line_width",
+  "generatedAt": "2026-12-31 13:18:46",
+  "elapsedSec": 22.7,
+  "source": {
+    "project": "C:\\eda-contest\\lceda-dfm-fixer\\out\\fixtures\\case1_line_width\\rev3-4layer\\prompt-badge-4layer.eprj3",
+    "workProject": "C:\\eda-contest\\lceda-dfm-fixer\\out\\work\\rev3-4layer_work\\prompt-badge-4layer.eprj3",
+    "originalTreeSha256Before": "bdb60484ee90665df1143191baa3ab3bd8d0de637bdf45dd00b6f777cd5936d5",
+    "originalTreeSha256After": "bdb60484ee90665df1143191baa3ab3bd8d0de637bdf45dd00b6f777cd5936d5",
+    "originalUntouched": true
+  },
+  "limits": {
+    "ruleConfigName": "JLCPCB Capability(Two Layers Board)",
+    "minTrackWidthMm": 0.127,
+    "viaHoleMinMm": 0.29999939999999997,
+    "viaOuterMinMm": 0.49999899999999997,
+    "trackRuleKey": "copperThickness1oz",
+    "minTrackWidthMil": 5,
+    "viaHoleMinMil": 11.811,
+    "viaOuterMinMil": 19.685
+  },
+  "before": {
+    "state": "failed",
+    "totalCount": 2,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Track Error",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 258.2685,
+          "y": -713.8565
+        },
+        "obj1": "3fff0820fc7edd7a",
+        "obj1Type": "",
+        "explanation": "copperThickness1oz"
+      },
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "layerIds": [],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "obj1": "",
+        "obj1Type": "Schematic Netlist",
+        "obj2Type": "PCB Netlist",
+        "explanation": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference."
+      }
+    ]
+  },
+  "plan": {
+    "ops": [
+      {
+        "rule": "R1_TRACK_WIDTH",
+        "id": "3fff0820fc7edd7a",
+        "kind": "track",
+        "changes": {
+          "lineWidth": 5.0
+        },
+        "reason": "copperThickness1oz：线宽 3mil < 下限 5mil"
+      }
+    ],
+    "loops": [],
+    "skipped": [],
+    "targets": {
+      "min_track_width_mil": 5.0,
+      "via_min_hole_mil": 11.9,
+      "via_min_outer_mil": 19.7
+    }
+  },
+  "apply": {
+    "applied": [
+      {
+        "id": "3fff0820fc7edd7a",
+        "kind": "track",
+        "rule": "R1_TRACK_WIDTH",
+        "ok": true,
+        "before": {
+          "w": 3
+        },
+        "after": {
+          "w": 5
+        },
+        "err": null
+      }
+    ],
+    "loops": [],
+    "errors": [],
+    "saved": true,
+    "verify": {
+      "state": "failed",
+      "totalCount": 1,
+      "failedItems": 0,
+      "groups": [
+        {
+          "name": "Clearance Error",
+          "count": 0
+        },
+        {
+          "name": "Clearance Error in the same footprint",
+          "count": 0
+        },
+        {
+          "name": "Physical Error",
+          "count": 0
+        },
+        {
+          "name": "Differential Pair Error",
+          "count": 0
+        },
+        {
+          "name": "Connection Error",
+          "count": 0
+        },
+        {
+          "name": "Netlist Error",
+          "count": 1
+        },
+        {
+          "name": "Panel Interference",
+          "count": 0
+        },
+        {
+          "name": "Creepage Error",
+          "count": 0
+        }
+      ],
+      "violations": [
+        {
+          "ruleName": "Import Changes",
+          "errorType": "Netlist Error",
+          "layerIds": [],
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "obj1": "",
+          "obj1Type": "Schematic Netlist",
+          "obj2Type": "PCB Netlist"
+        }
+      ]
+    }
+  },
+  "after": {
+    "state": "failed",
+    "totalCount": 1,
+    "failedItems": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 1
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "layerIds": [],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "obj1": "",
+        "obj1Type": "Schematic Netlist",
+        "obj2Type": "PCB Netlist"
+      }
+    ]
+  },
+  "summary": {
+    "beforeTotal": 2,
+    "afterTotal": 1,
+    "before": {
+      "copperThickness1oz | Track Error": 1,
+      "Import Changes | Netlist Error": 1
+    },
+    "after": {
+      "Import Changes | Netlist Error": 1
+    },
+    "cleared": {
+      "copperThickness1oz | Track Error": 1
+    },
+    "remaining": {
+      "Import Changes | Netlist Error": 1
+    }
+  }
+}

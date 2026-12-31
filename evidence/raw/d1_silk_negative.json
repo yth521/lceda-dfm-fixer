@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"before":{"id":"c51be645ca6e92bf","layer":3,"text":"0","x":350,"y":-112,"fontSize":34},"err":null,"retType":"object","after":{"x":2146.06,"y":-1215.824,"layer":3,"text":"0","fontSize":34},"drc":{"state":"failed","totalCount":2,"all":[{"ruleName":"viaSize","errorType":"Via Size","obj1":"f089b4f6b702e8a4","pos":{"x":2146.06,"y":-1215.824}},{"ruleName":"Import Changes","errorType":"Netlist Error","obj1":"","pos":{"x":0,"y":0}}]}},"logs":[],"durationMs":1109}
