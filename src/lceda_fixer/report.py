@@ -124,6 +124,39 @@ def _skipped_list(plan: dict[str, Any]) -> str:
     return f"<ul style='margin:4px 0 0 18px;padding:0'>{items}</ul>"
 
 
+def _model_compat_section(matrix: dict[str, Any] | None) -> str:
+    """多模型只读复核解释层章节；没有调用过模型时不渲染。"""
+    if not matrix:
+        return ""
+    rows = []
+    for item in matrix.get("results") or []:
+        if not item.get("ok"):
+            rows.append(
+                f"<tr><td><code>{_esc(item.get('provider'))}</code></td><td colspan='4'>"
+                f"<span class='badge b-bad'>失败</span> {_esc(item.get('error'))}</td></tr>"
+            )
+            continue
+        r = item["result"]
+        rv = r.get("review") or {}
+        risks = "；".join(rv.get("residual_risks") or []) or "无"
+        actions = "；".join(rv.get("manual_actions") or []) or "无"
+        rows.append(
+            f"<tr><td><code>{_esc(r.get('vendor'))}</code><br><span class='muted'>{_esc(r.get('model'))}</span></td>"
+            f"<td>{_esc(rv.get('root_cause'))}</td><td>{_esc(rv.get('fix_summary'))}</td>"
+            f"<td>风险：{_esc(risks)}<br>人工：{_esc(actions)}</td>"
+            f"<td><span class='badge b-ok'>schema 通过</span> {_esc(rv.get('confidence'))}<br>"
+            f"<span class='muted'>{_esc(r.get('elapsedSec'))}s · {_esc(r.get('protocol'))}</span></td></tr>"
+        )
+    return f"""
+  <h2>六、多模型复核解释层（只读，不参与图元修改）</h2>
+  <p class="muted">同一任务（{_esc(matrix.get('task'))}）、同一 prompt 与 JSON schema，实测 {_esc(matrix.get('passed'))}/{_esc(matrix.get('tested'))} 家通过。模型输出仅作解释，确定性修复结论完全来自原生 DRC。</p>
+  <table>
+    <tr><th>厂商 / 模型</th><th>根因</th><th>修复摘要</th><th>残留风险 / 人工建议</th><th>校验</th></tr>
+    {''.join(rows)}
+  </table>
+"""
+
+
 def render_html(report: dict[str, Any]) -> str:
     s = report["summary"]
     verdict, vcls = _verdict(s)
@@ -205,6 +238,8 @@ def render_html(report: dict[str, Any]) -> str:
     <tr><td>原件目录树 SHA-256（后）</td><td><code>{_esc(src.get('originalTreeSha256After'))}</code></td></tr>
     <tr><td>原件是否未被改动</td><td>{'<span class="badge b-ok">是</span>' if src.get('originalUntouched') else '<span class="badge b-bad">否</span>'}</td></tr>
   </table>
+
+  {_model_compat_section(report.get('modelCompat'))}
 
   <div class="foot">
     复现：<code>python -m lceda_fixer run --project &lt;工程.eprj3&gt; --out report.json</code> → <code>python -m lceda_fixer report --in report.json --out report.html</code><br>

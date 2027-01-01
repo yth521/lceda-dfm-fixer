@@ -18,6 +18,7 @@
 | A8 | 生成离线单文件中文 HTML 报告：改前/改后对照 + 逐条证据链 | 文件存在、无外链资源 | 通过 | [evidence/reports/case3_spacing_wide.html](../evidence/reports/case3_spacing_wide.html) 等 4 份 |
 | A9 | 案例一键复现（`scripts/reproduce_all.sh`） | 执行退出码 0，重新生成 reports | 通过 | 脚本末尾断言 `4/4 通过`；本次运行耗时约 106s |
 | A10 | 失败安全：修复中途异常时回滚副本，不产出「半成品 after」 | 注入故障测试：副本恢复原样，命令非 0 退出并说明原因 | 待做 | 目前只有「单条走线二分失败回滚原线宽」这一级；整轮回滚未实现 |
+| A11 | 多模型兼容性解释层：同一任务 / 同一 prompt / 同一 JSON schema 适配 WorkBuddy（腾讯混元）、DeepSeek、MiniMax；模型只读报告、不参与改图 | `scripts/model_compat_check.py` 退出码 0，三家均通过请求构造、响应解析（Markdown 代码块 / `reasoning_content` / `base_resp`）与 schema 校验；`sameTaskPromptForAllVendors=true` | 通过（协议契约回放） | [model_compat_matrix.json](../evidence/raw/model_compat_matrix.json)：3/3（含契约校验全 true）；[case3_model_compat.html](../evidence/reports/case3_model_compat.html)「六、多模型复核解释层」；云端真实推理需各自 API Key 后跑 `--live`，当前未虚报为云端实测 |
 
 ## 备选验收（B 方案：改版回归守护，仅在 Spike No-Go 时启用）
 

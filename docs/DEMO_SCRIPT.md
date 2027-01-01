@@ -22,7 +22,8 @@ PYTHONPATH=src python scripts/run_cases.py --case case3_spacing_wide   # 只看�
 | 4 | 0:55–1:20 | 报告 HTML：`修复前后对比` 表 + `修改动作与原生 DRC 复验` 表；点开 `原生 DRC 复验轨迹（8 步）` | 「每一步的宽度与剩余违规条数都在报告里：哪些步通过、哪些步失败，可复核。」 | 报告截图（轨迹展开） |
 | 5 | 1:20–1:45 | 报告 `原件保护` 段：原工程目录树 SHA-256 前后一致 + `originalUntouched = true` | 「改的从头到尾是 `out/work/` 下的副本，原工程零写入。」 | 报告底部 |
 | 6 | 1:45–2:10 | **异常 / 边界**：① 报告里 `未纳入自动修复（交人工）` 三条邻线各只出现 1 次 → 不猜；② `case4_clean` 零动作不误报；③ 一句「丝印我们没有做，因为公开版没有可复验的丝印规则」 | 诚实边界：修不动就标「需人工」并写原因；没有复验通道的规则宁可不做。 | `plan.skipped` / case4 输出 |
-| 7 | 2:10–2:20 | 片尾 3 秒：仓库地址 + `python -m lceda_fixer run --project <eprj3> --out report.json` + `#嘉立创EDA AI生态热身赛` | 复现入口 | 字幕 |
+| 6b | 2:10–2:30 | `python scripts/model_compat_check.py` → 3/3；打开 `evidence/reports/case3_model_compat.html` 的「六、多模型复核解释层」 | 「同一任务、同一 prompt 与 schema 适配 WorkBuddy / DeepSeek / MiniMax 三家；模型只做只读复核，绝不参与改图，确定性结论仍来自原生 DRC。」 | `model_compat_matrix.json` / 复核章节 |
+| 7 | 2:30–2:40 | 片尾 3 秒：仓库地址 + `python -m lceda_fixer run --project <eprj3> --out report.json` + `#嘉立创EDA AI生态热身赛` | 复现入口 | 字幕 |
 
 ## 拍摄清单
 

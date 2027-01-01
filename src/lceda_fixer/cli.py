@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import model_compat
 from .bridge import Bridge, LcedaError
 from .pipeline import inject_case, run_case, write_report
 from .report import write_html
@@ -84,6 +85,37 @@ def cmd_report(bridge: Bridge, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_explain(bridge: Bridge, args: argparse.Namespace) -> int:
+    """对已有 run 报告跑多模型只读复核解释层（不碰 EDA 客户端）。"""
+    data = json.loads(Path(args.inp).read_text(encoding="utf-8"))
+    keys = [k.strip() for k in args.providers.split(",") if k.strip()]
+    matrix = model_compat.run_matrix(
+        data,
+        keys,
+        api_base=args.api_base,
+        api_key=args.api_key,
+        model=args.model,
+        timeout_s=args.timeout,
+    )
+    if args.out:
+        out = write_report(matrix, args.out)
+        print(f"多模型复核矩阵已写入 {out}")
+    if args.attach:
+        data["modelCompat"] = matrix
+        target = Path(args.inp)
+        write_report(data, target)
+        write_html(data, target.with_suffix(".html"))
+        print(f"已写回 {target} 与 {target.with_suffix('.html')}")
+    for r in matrix["results"]:
+        if r["ok"]:
+            v = r["result"]
+            print(f"[PASS] {v['vendor']} / {v['model']} · schema 通过 · {v['elapsedSec']}s")
+        else:
+            print(f"[FAIL] {r['provider']} · {r['error']}")
+    print(f"{matrix['passed']}/{matrix['tested']} 家通过")
+    return 0 if matrix["passed"] == matrix["tested"] else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="lceda_fixer", description="嘉立创EDA 版图工艺违规 检测→修复→原生复验")
     parser.add_argument("--exe", default=None, help="lceda-pro CLI 路径（默认取 PATH 或 LCEDA_PRO_CLI）")
@@ -110,6 +142,16 @@ def main(argv: list[str] | None = None) -> int:
     p_inj.add_argument("--out-dir", required=True)
     p_inj.add_argument("--out", default=None)
 
+    p_exp = sub.add_parser("explain", help="对已有报告跑多模型只读复核解释层（OpenAI 兼容协议）")
+    p_exp.add_argument("--in", dest="inp", required=True, help="run 产出的 JSON 报告")
+    p_exp.add_argument("--providers", default="workbuddy,deepseek,minimax", help="逗号分隔，支持 custom:<vendor>:<base_url>:<model>")
+    p_exp.add_argument("--api-base", default=None, help="覆盖所有厂商的 base_url（本地网关/回放用）")
+    p_exp.add_argument("--api-key", default=None, help="覆盖所有厂商的 api_key（建议走环境变量）")
+    p_exp.add_argument("--model", default=None, help="覆盖所有厂商的 model")
+    p_exp.add_argument("--timeout", type=float, default=60.0)
+    p_exp.add_argument("--out", default=None, help="矩阵结果 JSON 输出路径")
+    p_exp.add_argument("--attach", action="store_true", help="把矩阵写回报告 JSON 并重渲染 HTML")
+
     args = parser.parse_args(argv)
     bridge = Bridge(exe=args.exe)
     try:
@@ -121,6 +163,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_inject(bridge, args)
         if args.cmd == "report":
             return cmd_report(bridge, args)
+        if args.cmd == "explain":
+            return cmd_explain(bridge, args)
     except LcedaError as exc:
         print(f"[CLI 错误] {exc}", file=sys.stderr)
         return 2

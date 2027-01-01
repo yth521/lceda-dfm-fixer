@@ -1,0 +1,133 @@
+{
+  "case": "case3_spacing_wide",
+  "task": "DRC 修复报告只读复核（统一 prompt / 统一 schema）",
+  "generatedAt": "2027-01-01 11:01:34",
+  "protocol": "OpenAI Chat Completions",
+  "tested": 3,
+  "passed": 3,
+  "providers": [
+    "workbuddy",
+    "deepseek",
+    "minimax"
+  ],
+  "results": [
+    {
+      "provider": "workbuddy",
+      "ok": true,
+      "result": {
+        "vendor": "WorkBuddy (Tencent Hunyuan)",
+        "provider": "workbuddy",
+        "protocol": "openai-chat-completions",
+        "endpoint": "http://127.0.0.1:59761/v1/chat/completions",
+        "model": "hunyuan-turbos-latest",
+        "elapsedSec": 0.041,
+        "requestChars": 2190,
+        "responseModel": "hunyuan-turbos-latest",
+        "usage": {
+          "prompt_tokens": 605,
+          "completion_tokens": 140,
+          "total_tokens": 745
+        },
+        "review": {
+          "root_cause": "原生 DRC 报告 copperThickness1oz | Safe Spacing 共 5 条，源于同一条走线加宽后与邻近走线间距不足；基线另带 1 条 Import Changes / Netlist Error 属人工项。",
+          "fix_summary": "确定性内核仅按原生 DRC 复验结果收窄该走线 40 → 8.29 mil（8 步），违规总数 6 → 1，原件 SHA-256 未变。",
+          "residual_risks": [
+            "收窄线宽会降低载流能力，需按电流需求复核",
+            "剩余网表不一致需人工从原理图更新"
+          ],
+          "manual_actions": [
+            "核对收窄后线宽是否满足载流要求",
+            "人工处理 Import Changes / Netlist Error"
+          ],
+          "confidence": 0.93
+        }
+      }
+    },
+    {
+      "provider": "deepseek",
+      "ok": true,
+      "result": {
+        "vendor": "DeepSeek",
+        "provider": "deepseek",
+        "protocol": "openai-chat-completions",
+        "endpoint": "http://127.0.0.1:59761/v1/chat/completions",
+        "model": "deepseek-v4-flash",
+        "elapsedSec": 0.027,
+        "requestChars": 2190,
+        "responseModel": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 612,
+          "completion_tokens": 148,
+          "total_tokens": 760
+        },
+        "review": {
+          "root_cause": "原生 DRC 报告 copperThickness1oz | Safe Spacing 共 5 条，源于同一条走线加宽后与邻近走线间距不足；基线另带 1 条 Import Changes / Netlist Error 属人工项。",
+          "fix_summary": "确定性内核仅按原生 DRC 复验结果收窄该走线 40 → 8.29 mil（8 步），违规总数 6 → 1，原件 SHA-256 未变。",
+          "residual_risks": [
+            "收窄线宽会降低载流能力，需按电流需求复核",
+            "剩余网表不一致需人工从原理图更新"
+          ],
+          "manual_actions": [
+            "核对收窄后线宽是否满足载流要求",
+            "人工处理 Import Changes / Netlist Error"
+          ],
+          "confidence": 0.93
+        }
+      }
+    },
+    {
+      "provider": "minimax",
+      "ok": true,
+      "result": {
+        "vendor": "MiniMax",
+        "provider": "minimax",
+        "protocol": "openai-chat-completions",
+        "endpoint": "http://127.0.0.1:59761/v1/chat/completions",
+        "model": "MiniMax-M4",
+        "elapsedSec": 0.003,
+        "requestChars": 2190,
+        "responseModel": "MiniMax-M4",
+        "usage": {
+          "total_tokens": 820,
+          "prompt_tokens": 640,
+          "completion_tokens": 180
+        },
+        "review": {
+          "root_cause": "原生 DRC 报告 copperThickness1oz | Safe Spacing 共 5 条，源于同一条走线加宽后与邻近走线间距不足；基线另带 1 条 Import Changes / Netlist Error 属人工项。",
+          "fix_summary": "确定性内核仅按原生 DRC 复验结果收窄该走线 40 → 8.29 mil（8 步），违规总数 6 → 1，原件 SHA-256 未变。",
+          "residual_risks": [
+            "收窄线宽会降低载流能力，需按电流需求复核",
+            "剩余网表不一致需人工从原理图更新"
+          ],
+          "manual_actions": [
+            "核对收窄后线宽是否满足载流要求",
+            "人工处理 Import Changes / Netlist Error"
+          ],
+          "confidence": 0.93
+        }
+      }
+    }
+  ],
+  "verificationMode": "contract-replay",
+  "liveApiVerified": false,
+  "cliCommand": "python -m lceda_fixer explain --in <report.json> --providers workbuddy,deepseek,minimax --attach --out <matrix.json>",
+  "attachedReport": "evidence\\reports\\case3_model_compat.json",
+  "contractChecks": {
+    "sameTaskPromptForAllVendors": true,
+    "allBearerAuthPresent": true,
+    "allOpenAiChatCompletionsPath": true,
+    "htmlReportHasModelReviewSection": true,
+    "distinctVendorResponseFormats": [
+      "reasoning_content+markdown",
+      "reasoning_content+base_resp",
+      "plain"
+    ],
+    "seenModels": [
+      "hunyuan-turbos-latest",
+      "deepseek-v4-flash",
+      "MiniMax-M4"
+    ]
+  },
+  "note": "本地契约回放：真实 CLI + 真实 HTTP 请求、真实 urllib 客户端、真实解析与 schema 校验，三家协议差异（Markdown 包裹 / reasoning_content / base_resp）均已覆盖；云端真实推理需各自 API Key，用 --live 模式补证。",
+  "allChecksPassed": true
+}

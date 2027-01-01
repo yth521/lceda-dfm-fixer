@@ -202,3 +202,16 @@ await eda.dmt_EditorControl.waitForDocumentReady(tabId);
 2. **每个会话的第一个载荷要负责「把 PCB 文档打开到就绪」**：`analyze.js` 里 `waitForReady()` → 轮询 `getCurrentProjectInfo().data[0].pcb.uuid` → `openDocument` → `waitForDocumentReady`。没开 PCB 文档直接调 `PCB_Drc.checkDetailed` 会报 `扩展 API 不可用：指定的主题消息在对应的画布内没有相关订阅`。
 3. `invoke` 的 `ok:true` 只代表代码跑了，不代表业务成立；载荷里出错要 `throw`，桥接层把 `ok:false` 变异常。
 4. `--args` 是 JSON 对象，载荷里读 `__CLI__.args`；载荷文件用 `--code-file` 传（命令行长度上限约 32KB）。
+
+### 多模型兼容协议（2027-01-01 核对官方 API 文档）
+
+| 厂商 | OpenAI Chat Completions 端点 | 默认模型（2027-01 有效） | 响应差异 / 解析要点 |
+|---|---|---|---|
+| WorkBuddy（腾讯混元 / TokenHub） | `https://api.hunyuan.cloud.tencent.com/v1/chat/completions` | `hunyuan-turbos-latest` | 标准 `choices[0].message.content`；密钥兼容 `HUNYUAN_API_KEY` |
+| DeepSeek | `https://api.deepseek.com/chat/completions` | `deepseek-v4-flash`（`deepseek-chat`/`deepseek-reasoner` 已公告 2026-07-24 弃用） | 可能带 `reasoning_content`；输出可能包 ```json``` 代码块 |
+| MiniMax | `https://api.minimax.io/v1/chat/completions`（国内 `api.minimax.cn/v1`） | `MiniMax-M4` | 带 `reasoning_content` 与 `base_resp.status_code`（非 0 要判业务失败）；`response_format:json_object` 仅 M4 支持 |
+
+- 三家统一用标准库 `urllib.request` 发 POST，零第三方 SDK；`Authorization: Bearer <key>`，密钥只从环境变量读、不落盘。
+- 统一 schema：`root_cause`、`fix_summary`、`residual_risks`、`manual_actions`、`confidence`（0~1）；解析时从 Markdown 代码块或前后散文中提取 JSON 对象，只取白名单字段。
+- **安全边界**：模型只吃 `report_facts()` 压缩后的报告事实，绝不参与 `rules.plan` / `apply.js`；调用失败仅记录 `ok:false`，不影响确定性修复闭环。
+- 证据分级：归档 `model_compat_matrix.json` 为**本地协议契约回放**（真实 CLI + 真实 HTTP 客户端 + 三家真实响应格式差异），不冒充云端真实推理；自备 API Key 后运行 `scripts/model_compat_check.py --live` 可补云端实测。
