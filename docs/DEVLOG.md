@@ -2,6 +2,11 @@
 
 > 每天 4 行：日期 / 做了什么 / 证据 / 下一步。
 
+## 2027-01-01（自带录屏成片 + 社媒发布包）
+- 做了什么：按「全民传播有礼」规则用 Windows 11 自带 Xbox Game Bar（`Win+Alt+R`）完成 6 分 41.5 秒真实操作录屏：环境自检失败 → `lceda-pro activate` 排障 → 5/5 PASS → case3 二分 40→8.29mil → 全量 4/4 → 多模型契约 3/3 → 浏览器展示 8 步轨迹、阈值来源、原件 SHA-256 与多模型复核章节。录制中暴露 `model_compat_check.py` 子进程在 Windows 控制台的 UTF-8 解码告警，给子进程加 `PYTHONIOENCODING=utf-8` 修复并复验无异常。
+- 证据：`docs/SOCIAL_POST.md`（发布文案、账号信息模板、7 条规则逐条自查）、成片 `lceda-dfm-fixer-实操演示-嘉立创EDA AI生态热身赛.mp4`（405.5 MB，工作区，未提交进 git 仓库）、`docs/WORK_SUBMISSION.md` 更新。
+- 下一步：用户发布视频到社媒（标题/简介/标签原样带 `#嘉立创EDA AI生态热身赛`），回填 `video_url` 与账号信息，勾选话题确认后再终提交。
+
 ## 2027-01-01（多模型兼容解释层 → 3/3 契约回放通过）
 - 做了什么：新增 `src/lceda_fixer/model_compat.py`（三家 OpenAI 兼容预设 + 统一 prompt/schema + 零第三方依赖）、CLI `explain` 子命令、HTML 报告「六、多模型复核解释层」；`scripts/model_compat_check.py` 通过本地契约桩跑真实 CLI/HTTP/解析链路，覆盖 DeepSeek 的 Markdown 代码块 + reasoning_content、MiniMax 的 reasoning_content + base_resp、混元的纯 JSON；`reproduce_all.sh` 升级为 5 步并修正 Windows PYTHONPATH 分隔符。
 - 证据：`evidence/raw/model_compat_matrix.json`（3/3，契约校验全 true）、`evidence/reports/case3_model_compat.json|.html`、`tests/test_model_compat.py`（14 条，全量 30 条单测通过）、`bash scripts/reproduce_all.sh` 端到端 5/5 通过（含 4/4 案例）。

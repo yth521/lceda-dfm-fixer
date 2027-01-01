@@ -135,6 +135,8 @@ def contract_run(report: dict[str, Any], keys: list[str], src_report: Path) -> d
         base = f"http://127.0.0.1:{port}/v1"
         env = os.environ.copy()
         env["PYTHONPATH"] = "src"
+        # Windows 子进程默认按控制台代码页输出中文，显式统一为 UTF-8，避免父进程解码报错
+        env["PYTHONIOENCODING"] = "utf-8"
         env["CONTRACT_SEEN_FILE"] = str(SEEN_FILE)
         for k in keys:
             env[f"{model_compat.PRESETS[k].env_prefix}_API_KEY"] = "contract-stub-not-a-real-key"
